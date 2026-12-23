@@ -1,0 +1,155 @@
+/* Written for a phone first. The two min-width queries at the end widen it. */
+:root {
+  --aubergine: #4a154b;
+  --aubergine-deep: #350d36;
+  --paper: #fff;
+  --ink: #1d1c1d;
+  --soft: #616061;
+  --line: #dddddd;
+  --wash: #f6f6f6;
+  --blue: #1264a3;
+  --link: #1264a3;
+  --card: 136px;
+  --tile: 104px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #1a1d21; --ink: #e8e8e8; --soft: #ababad; --line: #44474c; --wash: #26292e; --link: #5fb4ee; --aubergine: #3b103c; }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+body {
+  height: 100dvh; overflow: hidden;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr);
+  font: 16px/1.4 Lato, system-ui, sans-serif; color: var(--ink); background: var(--paper);
+}
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+a { color: var(--link); }
+svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+:focus-visible { outline: 3px solid #1d9bd1; outline-offset: 2px; }
+main:focus, aside:focus { outline: none; }
+
+/* Shell */
+header { background: var(--aubergine); color: #fff; padding: calc(8px + env(safe-area-inset-top)) 12px 10px; display: grid; gap: 6px; }
+.home { color: #fff; font-weight: 900; font-size: 18px; text-decoration: none; justify-self: start; padding: 3px 4px; white-space: nowrap; }
+#search { position: relative; }
+#search svg { position: absolute; left: 11px; top: 11px; width: 20px; height: 20px; pointer-events: none; opacity: .85; }
+#search input { width: 100%; height: 42px; border: 0; border-radius: 8px; padding: 0 10px 0 40px; background: rgb(255 255 255 / .2); color: #fff; }
+#search input::placeholder { color: #fff; opacity: .88; }
+nav { grid-row: 3; display: flex; border-top: 1px solid var(--line); background: var(--paper); padding-bottom: env(safe-area-inset-bottom); }
+nav a { flex: 1; display: grid; justify-items: center; gap: 1px; padding: 7px 0 6px; font-size: 12px; font-weight: 700; color: var(--soft); text-decoration: none; }
+nav a[aria-current] { color: var(--ink); }
+nav a[aria-current] svg { fill: currentColor; fill-opacity: .2; }
+main { grid-row: 2; overflow: auto; overscroll-behavior: contain; }
+
+/* Picture tile. A person's colour comes from their name, so namesakes match. */
+.tile { display: grid; place-items: center; background: var(--c); color: #2b1430; font-weight: 900; overflow: hidden; }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Org chart */
+.chart { position: relative; padding: 18px 0 48px; min-width: 0; }
+.level { position: relative; }
+.wire { position: relative; height: 54px; }
+.wire::before { content: ""; position: absolute; left: var(--x, 50%); top: 0; height: 22px; width: 1px; background: var(--line); }
+.wire::after { content: ""; position: absolute; left: var(--l, 16px); right: var(--r, 16px); top: 22px; height: 1px; background: var(--line); }
+.wire span { position: absolute; left: max(16px, var(--l, 16px)); top: 28px; font-size: 13px; color: var(--soft); white-space: nowrap; }
+.row { display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; padding: 0 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
+.row::-webkit-scrollbar { display: none; }
+.row > :first-child { margin-left: auto; } .row > :last-child { margin-right: auto; }
+.card { position: relative; flex: none; width: var(--card); border-radius: 12px; border: 1px solid var(--line); background: var(--paper); overflow: hidden; }
+.pick { display: block; width: 100%; }
+.pick:focus-visible { outline-offset: -3px; border-radius: 12px; }
+.card.on:not(.now) .tile { margin: 1px 1px 0; }
+.card .tile { height: var(--tile); font-size: 34px; }
+.words { display: block; height: 82px; overflow: hidden; padding: 9px 10px 0; line-height: 1.22; }
+.words b { font-size: 15px; font-weight: 900; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.words small { display: block; font-size: 13px; color: var(--soft); margin-top: 2px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.count { position: absolute; right: 7px; top: calc(var(--tile) - 35px); display: flex; align-items: center; gap: 3px; height: 28px; padding: 0 7px; border-radius: 6px; background: var(--paper); color: var(--ink); font-size: 14px; }
+.count svg { width: 17px; height: 17px; }
+.me { position: absolute; left: 7px; top: 7px; padding: 1px 7px; border-radius: 5px; background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 700; }
+.card.on { border-color: var(--link); box-shadow: inset 0 0 0 1px var(--link); }
+.card.now { background: var(--blue); border: 2px solid var(--blue); box-shadow: none; color: #fff; }
+.card.now small { color: #fff; }
+.open { display: block; width: calc(100% - 16px); height: 36px; margin: 0 8px 8px; border-radius: 7px; border: 1px solid rgb(255 255 255 / .75); color: #fff; font-size: 14px; font-weight: 700; text-align: center; }
+.open::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; }
+.page { display: none; }
+.fresh { animation: arrive .22s ease-out; }
+@keyframes arrive { from { opacity: 0; transform: translateY(-10px); } }
+
+/* Lists, used by People, Related and the profile */
+.person { display: flex; width: 100%; align-items: center; gap: 12px; padding: 8px 16px; min-height: 56px; color: inherit; text-decoration: none; }
+.person .tile { width: 40px; height: 40px; border-radius: 8px; font-size: 15px; flex: none; }
+.person b { display: block; line-height: 1.25; }
+.person small { display: block; font-size: 14px; line-height: 1.3; color: var(--soft); }
+.person .tag { margin-left: auto; font-size: 13px; color: var(--soft); white-space: nowrap; }
+.people h2 { display: flex; justify-content: space-between; position: sticky; top: 0; z-index: 1; padding: 7px 16px; font-size: 14px; font-weight: 700; background: var(--wash); }
+.people h2 span { font-weight: 400; color: var(--soft); }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 16px; }
+select, .field input { height: 44px; border: 1px solid #8d8d8f; border-radius: 8px; background: var(--paper); padding: 0 10px; }
+.empty { padding: 28px 16px; max-width: 46ch; color: var(--soft); }
+.simple { padding: 20px 0 40px; max-width: 760px; }
+.simple > h1, .simple > p { padding: 0 16px; }
+h1 { font-size: 22px; font-weight: 900; line-height: 1.2; }
+.simple > h1 + p { margin-top: 5px; color: var(--soft); }
+.field { padding: 14px 16px 0; }
+.field label { display: block; font-weight: 700; padding-bottom: 4px; }
+.field input { width: 100%; }
+.field + ul { max-height: 300px; overflow: auto; margin: 6px 16px 0; border: 1px solid var(--line); border-radius: 8px; }
+.field + ul:empty { display: none; }
+.answer { margin: 22px 16px 6px; padding: 16px !important; border-radius: 12px; background: var(--blue); color: #fff; font-size: 19px; font-weight: 700; line-height: 1.35; }
+.simple h2 { font-size: 16px; font-weight: 900; padding: 18px 16px 2px; }
+
+/* Profile: a full page over the chart on a phone */
+#profile { position: fixed; inset: 0; z-index: 5; overflow: auto; background: var(--paper); padding-bottom: 40px; overscroll-behavior: contain; }
+#profile .top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: calc(6px + env(safe-area-inset-top)) 6px 6px 16px; background: var(--paper); border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 900; }
+.icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 8px; }
+.icon:hover { background: var(--wash); }
+.portrait { width: min(56vw, 240px); aspect-ratio: 1; border-radius: 12px; margin: 18px 16px 14px; font-size: 76px; }
+#profile > h1, #profile > p, .chips, .buttons { margin-left: 16px; margin-right: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chips li { background: var(--wash); border-radius: 5px; padding: 4px 9px; font-size: 14px; }
+.kin { margin-top: 12px; }
+.buttons { display: grid; grid-template-columns: auto auto auto; gap: 8px; margin-top: 16px; }
+.btn { display: grid; place-items: center; min-height: 44px; padding: 0 10px; border: 1px solid #8d8d8f; border-radius: 8px; font-weight: 700; font-size: 15px; text-align: center; text-decoration: none; color: var(--ink); }
+.btn:hover { background: var(--wash); }
+#profile section { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 14px; }
+#profile h2 { font-size: 16px; font-weight: 900; padding: 0 16px 2px; }
+#profile h3 { font-size: 14px; font-weight: 400; color: var(--soft); padding: 8px 16px 0; }
+#profile section > p { padding: 2px 16px; }
+
+#toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 9; width: max-content; max-width: calc(100vw - 32px); padding: 11px 18px; border-radius: 8px; background: #1d1c1d; color: #fff; }
+#toast:empty { display: none; }
+
+/* Tablet and laptop: Slack's side rail, larger cards, profile beside the chart */
+@media (min-width: 720px) {
+  :root { --card: 172px; --tile: 156px; }
+  body { grid-template-rows: auto minmax(0, 1fr); grid-template-columns: 76px minmax(0, 1fr) auto; }
+  header { grid-column: 1 / -1; grid-template-columns: 1fr minmax(260px, 560px) 1fr; align-items: center; padding: 8px 16px; background: var(--aubergine-deep); }
+  #search input { height: 36px; } #search svg { top: 8px; }
+  nav { grid-row: 2; grid-column: 1; flex-direction: column; border: 0; background: var(--aubergine); padding: 10px 0; }
+  nav a { flex: none; color: #e6d9e7; padding: 9px 0; }
+  nav a svg { width: 36px; height: 36px; padding: 7px; border-radius: 9px; }
+  nav a:hover svg { background: rgb(255 255 255 / .14); }
+  nav a[aria-current] { color: #fff; } nav a[aria-current] svg { background: rgb(255 255 255 / .26); }
+  main { grid-column: 2; }
+  .chart { padding-top: 28px; }
+  .row { gap: 16px; padding: 0 32px; }
+  .card .tile { font-size: 50px; }
+  .words { padding: 11px 13px 0; height: 86px; }
+  .words b { font-size: 16px; }
+  .card:not(.on):hover { border-color: var(--soft); }
+  .page { position: absolute; z-index: 2; top: calc(54px + var(--tile) / 2 - 24px); width: 48px; height: 48px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); place-items: center; }
+  .page:not([hidden]) { display: grid; }
+  .page:hover { background: var(--wash); }
+  .prev { left: 10px; } .prev svg { transform: scaleX(-1); } .next { right: 10px; }
+  .person:hover { background: var(--wash); }
+  #profile { position: static; grid-row: 2; grid-column: 3; width: 360px; border-left: 1px solid var(--line); }
+  #profile .top { padding-top: 6px; }
+  #toast { bottom: 28px; }
+}
+@media (min-width: 1200px) { #profile { width: 400px; } .portrait { width: 264px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }
