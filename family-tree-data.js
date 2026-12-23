@@ -1743,8 +1743,7 @@ const FAMILY_TREE_DATA = {
         "2efb6a1c-9664-4fbd-a3f8-afda42ae4bee"
       ],
       "children": [
-        "38a08e10-06cf-46c3-9f1e-b99b6248b6e4",
-        "a54f40b5-0c09-48eb-ba74-a11732e14c0f"
+        "38a08e10-06cf-46c3-9f1e-b99b6248b6e4"
       ]
     },
     {
@@ -2118,19 +2117,6 @@ const FAMILY_TREE_DATA = {
       "notes": "",
       "parents": [
         "3ab33133-27dd-4702-894f-f083aa76fd9c"
-      ],
-      "spouses": [],
-      "children": []
-    },
-    {
-      "id": "a54f40b5-0c09-48eb-ba74-a11732e14c0f",
-      "name": "Ashwin\nKumar",
-      "gender": "unknown",
-      "birthDate": "",
-      "deathDate": "",
-      "notes": "",
-      "parents": [
-        "c90d624b-0221-45f9-9c87-071f68ef4fe5"
       ],
       "spouses": [],
       "children": []
