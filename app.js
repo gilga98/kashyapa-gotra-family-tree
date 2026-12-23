@@ -130,14 +130,17 @@ function kinship(a, b, yours) {
 
 /* ---- Pieces ---- */
 
-const shades = ['#e8a9c0', '#8fcfe8', '#93d5b5', '#f2cd70', '#bfb0e6', '#f3b08f', '#a9c1ee', '#c9d583'];
+// Background and lettering for each tile.
+const shades = [['#a0e1e1', '#163300'], ['#ffc091', '#320707'], ['#ffd7ef', '#260a2f'], ['#ffeb69', '#3a341c']];
 function tile(p, extra = '') {
   const words = p.name.replace(/^Dr\.?\s/i, '').split(' ').filter((w, i, all) => w.length > 2 || all.every(x => x.length < 3) || i === 0);
   let sum = 0;
   for (const ch of p.name.toLowerCase()) sum = (sum * 31 + ch.charCodeAt(0)) >>> 0;
-  return make('span.tile' + extra, { style: `--c:${shades[sum % shades.length]}`, 'aria-hidden': 'true' },
+  return make('span.tile' + extra, { style: `--c:${shades[sum % shades.length][0]};--i:${shades[sum % shades.length][1]}`, 'aria-hidden': 'true' },
     p.photo ? make('img', { src: p.photo, alt: '' }) : words.slice(0, 2).map(w => w[0]).join('').toUpperCase());
 }
+// Keeps initials such as "T S" together on one line.
+const tidy = name => name.replace(/\b([A-Z]) (?=[A-Z]\b)/g, '$1\u00a0');
 const at = (p, more = '') => `#/chart/${p.id}${more}`;
 const panelOpen = () => !profile.hidden && wide.matches;
 function person(p, { note = about(p), tag = `Generation ${p.gen}`, pick } = {}) {
@@ -161,7 +164,7 @@ function card(p) {
     make('button.pick', {
       type: 'button', click: () => choose(p),
       'aria-label': `${p.name}${wed ? `, married to ${wed}` : ''}, ${p.children.length ? count(p.children.length, 'child', 'children') : 'no children recorded'}`,
-    }, tile(p), make('span.words', {}, make('b', {}, p.name), make('small', {}, wed ? `& ${wed}` : p.alias))),
+    }, tile(p), make('span.words', {}, make('b', {}, tidy(p.name)), make('small', {}, wed ? `& ${wed}` : p.alias))),
     p.children.length > 0 && make('span.count', { 'aria-hidden': 'true' }, icon('person'), String(p.children.length)));
   return el;
 }
@@ -287,7 +290,7 @@ function drawProfile(p) {
   profile.replaceChildren(...[
     make('div.top', {}, 'Profile', make('button.icon', { type: 'button', 'aria-label': 'Close profile', click: shut }, icon('close'))),
     tile(p, '.portrait'),
-    make('h1', {}, p.name),
+    make('h1', { style: `--longest:${Math.max(8, ...p.name.split(' ').map(w => w.length))}` }, tidy(p.name)),
     p.alias && make('p', {}, `Also called ${p.alias}`),
     make('p', {}, about(p)),
     make('ul.chips', {}, [`Generation ${p.gen}`, p.card.below > 0 && count(p.card.below, 'descendant', 'descendants'), p.born && `Born ${p.born}`, p.died && `Died ${p.died}`].filter(Boolean).map(t => make('li', {}, t))),
